@@ -1,31 +1,45 @@
 
-// This Entity Component System (ECS) uses a Sparse Set to
-// store entities and their components.
+/*
+** EPITECH PROJECT, 2025
+** my_radar
+** File description:
+** main
+*/
 
 #ifndef ECS_H
     #define ECS_H
 
     #include "vec2.h"
+    #include "parser.h"
 
-typedef struct entity_id {
-    unsigned int id;
-} entity_id_t;
+typedef enum plane_state_e {
+    WAITING,
+    FLYING,
+    LANDED,
+    CRASHED
+} plane_state_t;
 
-#define ENTITY_ID_NULL (entity_id_t){0}
-#define ENTITY_ID_INVALID (entity_id_t){UINT_MAX}
-#define ENTITY_ID_IS_NULL(e) ((e).id == ENTITY_ID_NULL.id)
-#define ENTITY_ID_IS_INVALID(e) ((e).id == ENTITY_ID_INVALID.id)
+typedef struct tower_s {
+    vec2_t pos;
+    float radius;
+} tower_t;
 
-typedef struct sparse_set {
-    unsigned int *dense_ids;
-    size_t size;
-    size_t capacity;
-} sparse_set_t;
+typedef struct plane_s {
+    vec2_t pos;
+    vec2_t end;
+    float speed;
+    float delay;
+    plane_state_t state;
+} plane_t;
 
-typedef struct dense_set {
-    entity_id_t *dense;
-    size_t size;
-    size_t capacity;
-} dense_set_t;
+typedef struct ecs_s {
+    plane_t *planes;
+    size_t plane_count;
+    tower_t *towers;
+    size_t tower_count;
+} ecs_t;
+
+int ecs_load(ecs_t *ecs, const script_t *script);
+void ecs_free(ecs_t *ecs);
 
 #endif // ECS_H

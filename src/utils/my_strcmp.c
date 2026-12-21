@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2025
+** my_radar
+** File description:
+** main
+*/
+
 #include "utils.h"
 
 int my_strcmp(const char *s1, const char *s2)

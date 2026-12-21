@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2025
+** my_radar
+** File description:
+** main
+*/
+
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 #include <fcntl.h>

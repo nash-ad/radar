@@ -4,20 +4,29 @@ CC	=	gcc
 
 CFLAGS	=	-I./include -Wall -Wextra -Werror -lm
 
-DEBUG	=	-g3
+ifdef DEBUG
+CFLAGS += -g3
+endif
 
-SRC	=	src/main.c				\
-		src/ecs/vec2.c 			\
-		src/utils/my_strlen.c	\
-		src/utils/my_strcmp.c	\
-		src/utils/my_putstr.c	\
+SRC	=	src/main.c					\
+		src/ecs/vec2.c 				\
+		src/ecs/ecs.c				\
+		src/utils/my_strlen.c		\
+		src/utils/my_strcmp.c		\
+		src/utils/my_putstr.c		\
+		src/utils/print_error.c		\
+		src/parser/parse_number.c	\
+		src/parser/parse_line.c		\
+		src/parser/script.c			\
+		src/parser/script_load.c	\
+		src/parser/parser_error.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME) -lm
 
 clean:
 	rm -f $(OBJ)
@@ -31,9 +40,15 @@ re: fclean all
 
 TEST_SRC	=	src/utils/my_strlen.c	\
 			src/utils/my_strcmp.c	\
-			src/utils/my_putstr.c
+			src/utils/my_putstr.c	\
+			src/parser/parse_number.c	\
+			src/parser/parse_line.c	\
+			src/parser/script.c	\
+			src/parser/script_load.c	\
+			src/parser/parser_error.c
 
-TEST_FILES	=	tests/test_utils.c
+TEST_FILES	=	tests/test_utils.c	\
+			tests/test_parser.c
 
 TEST_BIN	=	unit_tests
 

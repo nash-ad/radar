@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2025
+** my_radar
+** File description:
+** main
+*/
+
 #include "vec2.h"
 
 vec2_t vec2_create(float x, float y) {
