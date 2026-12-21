@@ -56,3 +56,8 @@ dkms.conf
 
 # Dev team
 PLANNING.md
+
+# Unit tests
+unit_tests
+*.gcno
+*.gcda
