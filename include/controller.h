@@ -10,6 +10,7 @@
 #include "stdint.h"
 #include "ecs.h"
 #include <SFML/System.h>
+#include "ui.h"
 
 typedef struct metrics_s {
     uint8_t fps;
@@ -24,6 +25,12 @@ typedef struct controller_s {
     sfClock *clock;
     metrics_t metrics;
     ecs_t ecs;
+    ui_t ui;
 } controller_t;
+
+int controller_init(controller_t *ctl);
+void controller_free(controller_t *ctl);
+
+int controller_run_simulation(controller_t *ctl);
 
 #endif // CONTROLLER_H

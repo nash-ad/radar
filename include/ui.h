@@ -9,12 +9,13 @@
 #define UI_H
 
 #include <SFML/Graphics.h>
-
+#include "utils.h"
 
 typedef struct ui_s {
     sfRenderWindow *window;
-    sfFont *font;
-    sfText *text;
 } ui_t;
+
+int ui_load(ui_t *ui);
+void ui_free(ui_t *ui);
 
 #endif // UI_H
