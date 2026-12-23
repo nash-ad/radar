@@ -2,7 +2,9 @@ NAME	=	my_radar
 
 CC	=	gcc
 
-CFLAGS	=	-I./include -Wall -Wextra -Werror -lm
+CFLAGS	=	-I./include -Wall -Wextra -Werror
+
+LIBS	=	-lm -lcsfml-graphics -lcsfml-system
 
 ifdef DEBUG
 CFLAGS += -g3
@@ -25,8 +27,8 @@ OBJ	=	$(SRC:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME) -lm
+$(NAME):	$(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME) $(LIBS)
 
 clean:
 	rm -f $(OBJ)

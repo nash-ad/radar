@@ -61,3 +61,6 @@ PLANNING.md
 unit_tests
 *.gcno
 *.gcda
+
+# Config files
+*.rdr

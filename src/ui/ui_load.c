@@ -10,7 +10,7 @@
 static int create_window(ui_t *ui)
 {
     sfVideoMode mode = {1920, 1080, 32};
-    ui->window = sfRenderWindow_create(mode, "Radar", sfClose, NULL);
+    ui->window = sfRenderWindow_create(mode, "Radar", sfClose, sfWindowed, NULL);
     if (!ui->window) {
         print_error("UI", "Failed to create window");
         return (84);

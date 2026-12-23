@@ -9,7 +9,7 @@
 #define CONTROLLER_H
 #include "stdint.h"
 #include "ecs.h"
-#include <SFML/System.h>
+#include <CSFML/System.h>
 #include "ui.h"
 
 typedef struct metrics_s {
