@@ -11,8 +11,10 @@ CFLAGS += -g3
 endif
 
 SRC	=	src/main.c					\
+        src/help.c					\
 		src/ecs/vec2.c 				\
 		src/ecs/ecs.c				\
+		src/ui/ui_load.c			\
 		src/utils/my_strlen.c		\
 		src/utils/my_strcmp.c		\
 		src/utils/my_putstr.c		\
@@ -22,6 +24,9 @@ SRC	=	src/main.c					\
 		src/parser/script.c			\
 		src/parser/script_load.c	\
 		src/parser/parser_error.c	\
+		src/controller/controller.c \
+		src/controller/rendering.c \
+		src/controller/input.c \
 
 OBJ	=	$(SRC:.c=.o)
 

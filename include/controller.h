@@ -11,6 +11,8 @@
 #include "ecs.h"
 #include <CSFML/System.h>
 #include "ui.h"
+#include "utils.h"
+#include "parser.h"
 
 typedef struct metrics_s {
     uint8_t fps;
@@ -24,13 +26,17 @@ typedef struct metrics_s {
 typedef struct controller_s {
     sfClock *clock;
     metrics_t metrics;
-    ecs_t ecs;
+    ecs_t *ecs;
     ui_t ui;
+    sfEvent evt;
 } controller_t;
 
-int controller_init(controller_t *ctl);
+int controller_init(controller_t **ctl, const char *script_path);
 void controller_free(controller_t *ctl);
 
 int controller_run_simulation(controller_t *ctl);
+
+void controller_render(controller_t *ctl);
+void controller_handle_input_event(controller_t *ctl);
 
 #endif // CONTROLLER_H

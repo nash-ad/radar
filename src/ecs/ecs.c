@@ -46,7 +46,6 @@ int ecs_load(ecs_t *ecs, const script_t *script)
     }
     ecs->towers = malloc(sizeof(tower_t) * script->tower_count);
     if (!ecs->towers) {
-        free(ecs->planes);
         print_error("ECS", "Memory allocation failed for towers");
         return -1;
     }
@@ -62,10 +61,9 @@ void ecs_free(ecs_t *ecs)
         print_error("ECS", "Invalid input for data freeing");
         return;
     }
-    free(ecs->planes);
-    free(ecs->towers);
-    ecs->planes = NULL;
-    ecs->towers = NULL;
-    ecs->plane_count = 0;
-    ecs->tower_count = 0;
+    if (ecs->planes)
+        free(ecs->planes);
+    if (ecs->towers)
+        free(ecs->towers);
+    *ecs = (ecs_t){0};
 }
