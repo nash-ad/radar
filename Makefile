@@ -1,6 +1,6 @@
 NAME	=	my_radar
 
-CC	=	gcc
+CC	=	clang
 
 CFLAGS	=	-I./include -Wall -Wextra -Werror
 
@@ -33,7 +33,7 @@ OBJ	=	$(SRC:.c=.o)
 all: $(NAME)
 
 $(NAME):	$(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME) $(LIBS)
+	$(CC) -O2 $(CFLAGS) $(OBJ) -o $(NAME) $(LIBS)
 
 clean:
 	rm -f $(OBJ)

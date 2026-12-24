@@ -39,7 +39,8 @@ static int create_textures(ui_t *ui)
         print_error("UI", "Failed  to create tower sprite");
         return 84;
     }
-    sfSprite_setOrigin(ui->tower_sprite, (sfVector2f){490, 250});
+    sfSprite_setOrigin(ui->tower_sprite, (sfVector2f){250, 490});
+    sfSprite_setScale(ui->tower_sprite, (sfVector2f){0.25, 0.25});
     return 0;
 }
 
@@ -77,19 +78,6 @@ static int create_control_area_shape(ui_t *ui)
 int ui_load(ui_t *ui)
 {
     int err = 0;
-    sfVector2f pos[4] = {
-        (sfVector2f){0, 0},
-        (sfVector2f){20, 0},
-        (sfVector2f){20, 20},
-        (sfVector2f){0, 20}
-        };
-    sfVector2f texcoords[4] = {
-        (sfVector2f){0, 0},
-        (sfVector2f){20, 0},
-        (sfVector2f){20, 20},
-        (sfVector2f){0, 20}
-        };
-    int order[6] = {0, 1, 2, 0, 2, 3};
 
     err = create_window(ui);
     err |= create_textures(ui);
@@ -97,13 +85,6 @@ int ui_load(ui_t *ui)
     err |= create_control_area_shape(ui);
     ui->vertices = sfVertexArray_create();
     sfVertexArray_setPrimitiveType(ui->vertices, sfTriangles);
-    sfVertexArray_resize(ui->vertices, 6);
-    for (size_t i = 0; i < 6; i++) {
-        sfVertex *v = sfVertexArray_getVertex(ui->vertices, i);
-        v->color = sfWhite;
-        v->position = pos[order[(int)i]];
-        v->texCoords = texcoords[order[(int)i]];
-    }
     return err;
 }
 

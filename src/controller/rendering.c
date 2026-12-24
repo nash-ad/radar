@@ -22,7 +22,9 @@ static void render_towers(controller_t *ctl)
         sfCircleShape_setOrigin(ctl->ui.control_area,
             (sfVector2f){t->radius, t->radius});
         sfCircleShape_setPosition(ctl->ui.control_area,
-            (sfVector2f){t->pos.x, t->pos.y});
+            vec2_to_vector2f(t->pos));
+        sfSprite_setPosition(ctl->ui.tower_sprite, vec2_to_vector2f(t->pos));
+        sfRenderWindow_drawSprite(ctl->ui.window, ctl->ui.tower_sprite, NULL);
         sfRenderWindow_drawCircleShape(ctl->ui.window, ctl->ui.control_area, NULL);
     }
 }
