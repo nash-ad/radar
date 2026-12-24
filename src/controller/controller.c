@@ -42,6 +42,7 @@ int controller_init(controller_t **ctl, const char *script_path)
     status |= ecs_load((*ctl)->ecs, &script);
     script_free(&script);
     status |= ui_load(&((*ctl)->ui));
+    sfVertexArray_resize((*ctl)->ui.vertices, (*ctl)->ecs->plane_count * 6);
     (*ctl)->metrics = (metrics_t){0};
     if (status)
         return 84;
