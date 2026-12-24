@@ -17,6 +17,7 @@ int launcher(const char *script_path)
         controller_free(ctl);
         return 84;
     }
+    my_putstr("Starting simulation\n", 1);
     controller_run_simulation(ctl);
     controller_free(ctl);
     return 0;

@@ -4,7 +4,7 @@ CC	=	gcc
 
 CFLAGS	=	-I./include -Wall -Wextra -Werror
 
-LIBS	=	-lm -lcsfml-graphics -lcsfml-system
+LIBS	=	-lm -lcsfml-graphics -lcsfml-system -lcsfml-window
 
 ifdef DEBUG
 CFLAGS += -g3
@@ -66,5 +66,9 @@ tests_run:
 
 tests_clean:
 	rm -f $(TEST_BIN) *.gcno *.gcda
+
+# --- Memory leaks ----
+mem_leaks:
+	valgrind --leak-check=full --show-leak-kinds=definite,indirect --undef-value-errors=no ./my_radar $(SCRIPT)
 
 .PHONY: all clean fclean re tests_run tests_clean

@@ -33,6 +33,7 @@ int controller_init(controller_t **ctl, const char *script_path)
     int status = 0;
     script_t script = {0};
 
+    my_putstr("Initialising controller...\n", 1);
     if (script_load(script_path, &script))
         return 84;
     status |= allocate_memory(ctl);
@@ -53,6 +54,8 @@ void controller_free(controller_t *ctl)
         return;
     ui_free(&(ctl->ui));
     ecs_free(ctl->ecs);
+    if (ctl->ecs)
+        free(ctl->ecs);
     if (ctl->clock)
         sfClock_destroy(ctl->clock);
     free(ctl);

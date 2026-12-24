@@ -9,10 +9,16 @@
 #define UI_H
 
 #include <CSFML/Graphics.h>
+#include <CSFML/System.h>
 #include "utils.h"
 
 typedef struct ui_s {
     sfRenderWindow *window;
+    sfTexture *tower_tex;
+    sfSprite *tower_sprite;
+    sfTexture *plane_tex;
+    sfRectangleShape *plane_shape;
+    sfCircleShape *control_area;
 } ui_t;
 
 int ui_load(ui_t *ui);
