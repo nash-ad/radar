@@ -75,14 +75,8 @@ static int create_control_area_shape(ui_t *ui)
     return 0;
 }
 
-int ui_load(ui_t *ui)
+int create_vertexarrays(ui_t *ui)
 {
-    int err = 0;
-
-    err = create_window(ui);
-    err |= create_textures(ui);
-    err |= create_plane_shape(ui);
-    err |= create_control_area_shape(ui);
     ui->plane_vts = sfVertexArray_create();
     if (!ui->plane_vts)
         return 1;
@@ -91,6 +85,20 @@ int ui_load(ui_t *ui)
     if (!ui->hitbox_vts)
         return 1;
     sfVertexArray_setPrimitiveType(ui->hitbox_vts, sfLines);
+    return 0;
+}
+
+int ui_load(ui_t *ui)
+{
+    int err = 0;
+
+    err = create_window(ui);
+    err |= create_textures(ui);
+    err |= create_plane_shape(ui);
+    err |= create_control_area_shape(ui);
+    err |= create_vertexarrays(ui);
+    ui->display_hitboxes = true;
+    ui->display_sprites = true;
     return err;
 }
 

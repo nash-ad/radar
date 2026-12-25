@@ -12,6 +12,14 @@ static sfVector2f vec2_to_vector2f(vec2_t v)
     return (sfVector2f){v.x, v.y};
 }
 
+void subrender_towers(ui_t *ui)
+{
+    if (ui->display_sprites)
+        sfRenderWindow_drawSprite(ui->window, ui->tower_sprite, NULL);
+    if (ui->display_hitboxes)
+        sfRenderWindow_drawCircleShape(ui->window, ui->control_area, NULL);
+}
+
 static void render_towers(controller_t *ctl)
 {
     tower_t *t = NULL;
@@ -24,8 +32,7 @@ static void render_towers(controller_t *ctl)
         sfCircleShape_setPosition(ctl->ui.control_area,
             vec2_to_vector2f(t->pos));
         sfSprite_setPosition(ctl->ui.tower_sprite, vec2_to_vector2f(t->pos));
-        sfRenderWindow_drawSprite(ctl->ui.window, ctl->ui.tower_sprite, NULL);
-        sfRenderWindow_drawCircleShape(ctl->ui.window, ctl->ui.control_area, NULL);
+        subrender_towers(&(ctl->ui));
     }
 }
 
@@ -74,7 +81,9 @@ void controller_render(controller_t *ctl)
 
     sfRenderWindow_clear(ctl->ui.window, clear_color);
     render_towers(ctl);
-    render_planes(ctl);
-    render_hitboxes(ctl);
+    if (ctl->ui.display_sprites)
+        render_planes(ctl);
+    if (ctl->ui.display_hitboxes)
+        render_hitboxes(ctl);
     sfRenderWindow_display(ctl->ui.window);
 }

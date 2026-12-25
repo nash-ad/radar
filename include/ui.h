@@ -21,6 +21,8 @@ typedef struct ui_s {
     sfCircleShape *control_area;
     sfVertexArray *plane_vts;
     sfVertexArray *hitbox_vts;
+    bool display_sprites;
+    bool display_hitboxes;
 } ui_t;
 
 int ui_load(ui_t *ui);
