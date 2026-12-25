@@ -15,7 +15,8 @@
 #include "parser.h"
 
 typedef struct metrics_s {
-    uint8_t fps;
+    uint32_t fps;
+    uint32_t frames;
     uint32_t planes_waiting;
     uint32_t planes_flying;
     uint32_t planes_landed;
@@ -24,7 +25,10 @@ typedef struct metrics_s {
 } metrics_t;
 
 typedef struct controller_s {
-    sfClock *clock;
+    sfClock *fps_clock;
+    sfClock *interface_clock;
+    sfClock *updates_clock;
+    float delta_time;
     metrics_t metrics;
     ecs_t *ecs;
     ui_t ui;
@@ -35,6 +39,8 @@ int controller_init(controller_t **ctl, const char *script_path);
 void controller_free(controller_t *ctl);
 
 int controller_run_simulation(controller_t *ctl);
+int controller_update(controller_t *ctl);
+void controller_purge_planes(controller_t *ctl);
 
 void controller_render(controller_t *ctl);
 void controller_handle_input_event(controller_t *ctl);

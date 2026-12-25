@@ -14,8 +14,10 @@ static int allocate_memory(controller_t **ctl)
         print_error("Controller", "Failed to allocate memory for controller");
         return (84);
     }
-    (*ctl)->clock = sfClock_create();
-    if (!(*ctl)->clock) {
+    (*ctl)->fps_clock = sfClock_create();
+    (*ctl)->interface_clock = sfClock_create();
+    (*ctl)->updates_clock = sfClock_create();
+    if (!(*ctl)->fps_clock || !(*ctl)->interface_clock || !(*ctl)->updates_clock) {
         print_error("Controller", "Failed to create clock");
         return (84);
     }
@@ -26,6 +28,13 @@ static int allocate_memory(controller_t **ctl)
     }
     memset((*ctl)->ecs, 0, sizeof(ecs_t));
     return 0;
+}
+
+static void init_metrics(controller_t *ctl, ecs_t *ecs)
+{
+    ctl->metrics = (metrics_t){0};
+    ctl->metrics.total_planes = ecs->plane_count;
+    ctl->metrics.planes_waiting = ecs->plane_count;
 }
 
 int controller_init(controller_t **ctl, const char *script_path)
@@ -42,8 +51,9 @@ int controller_init(controller_t **ctl, const char *script_path)
     status |= ecs_load((*ctl)->ecs, &script);
     script_free(&script);
     status |= ui_load(&((*ctl)->ui));
-    sfVertexArray_resize((*ctl)->ui.vertices, (*ctl)->ecs->plane_count * 6);
-    (*ctl)->metrics = (metrics_t){0};
+    sfVertexArray_resize((*ctl)->ui.plane_vts, (*ctl)->ecs->plane_count * 6);
+    sfVertexArray_resize((*ctl)->ui.hitbox_vts, (*ctl)->ecs->plane_count * 8);
+    init_metrics(*ctl, (*ctl)->ecs);
     if (status)
         return 84;
     return 0;
@@ -57,15 +67,23 @@ void controller_free(controller_t *ctl)
     ecs_free(ctl->ecs);
     if (ctl->ecs)
         free(ctl->ecs);
-    if (ctl->clock)
-        sfClock_destroy(ctl->clock);
+    if (ctl->fps_clock)
+        sfClock_destroy(ctl->fps_clock);
+    if (ctl->interface_clock)
+        sfClock_destroy(ctl->interface_clock);
+    if (ctl->updates_clock)
+        sfClock_destroy(ctl->updates_clock);
     free(ctl);
 }
 
 int controller_run_simulation(controller_t *ctl)
 {
+    sfClock_restart(ctl->fps_clock);
+    sfClock_restart(ctl->interface_clock);
+    sfClock_restart(ctl->updates_clock);
     while (sfRenderWindow_isOpen(ctl->ui.window)) {
         controller_handle_input_event(ctl);
+        controller_update(ctl);
         controller_render(ctl);
     }
     return 0;

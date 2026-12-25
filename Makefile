@@ -27,6 +27,7 @@ SRC	=	src/main.c					\
 		src/controller/controller.c \
 		src/controller/rendering.c \
 		src/controller/input.c \
+		src/controller/update.c \
 
 OBJ	=	$(SRC:.c=.o)
 

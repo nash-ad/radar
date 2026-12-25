@@ -19,7 +19,8 @@ typedef struct ui_s {
     sfTexture *plane_tex;
     sfRectangleShape *plane_shape;
     sfCircleShape *control_area;
-    sfVertexArray *vertices;
+    sfVertexArray *plane_vts;
+    sfVertexArray *hitbox_vts;
 } ui_t;
 
 int ui_load(ui_t *ui);

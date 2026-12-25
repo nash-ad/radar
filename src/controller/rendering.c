@@ -44,13 +44,13 @@ static void render_planes(controller_t *ctl)
     for (size_t i = 0; i < ctl->ecs->plane_count; i++) {
         p = &(ctl->ecs->planes[(int)i]);
         for (int k = 0; k < 6; k++) {
-            v = sfVertexArray_getVertex(ctl->ui.vertices, i * 6 + (size_t)k);
+            v = sfVertexArray_getVertex(ctl->ui.plane_vts, i * 6 + (size_t)k);
             v->position = vec2_to_vector2f(vec2_add(corners[order[k]], p->pos));
             v->texCoords = vec2_to_vector2f(texcoords[order[k]]);
             v->color = sfColor_fromRGB(255, 255, 255);
         }
     }
-    sfRenderWindow_drawVertexArray(ctl->ui.window, ctl->ui.vertices, &states);
+    sfRenderWindow_drawVertexArray(ctl->ui.window, ctl->ui.plane_vts, &states);
 }
 
 void controller_render(controller_t *ctl)

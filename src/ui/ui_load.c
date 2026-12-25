@@ -83,8 +83,14 @@ int ui_load(ui_t *ui)
     err |= create_textures(ui);
     err |= create_plane_shape(ui);
     err |= create_control_area_shape(ui);
-    ui->vertices = sfVertexArray_create();
-    sfVertexArray_setPrimitiveType(ui->vertices, sfTriangles);
+    ui->plane_vts = sfVertexArray_create();
+    if (!ui->plane_vts)
+        return 1;
+    sfVertexArray_setPrimitiveType(ui->plane_vts, sfTriangles);
+    ui->hitbox_vts = sfVertexArray_create();
+    if (!ui->hitbox_vts)
+        return 1;
+    sfVertexArray_setPrimitiveType(ui->hitbox_vts, sfLines);
     return err;
 }
 
@@ -102,7 +108,9 @@ void ui_free(ui_t *ui)
         sfRectangleShape_destroy(ui->plane_shape);
     if (ui->control_area)
         sfCircleShape_destroy(ui->control_area);
-    if (ui->vertices)
-        sfVertexArray_destroy(ui->vertices);
+    if (ui->plane_vts)
+        sfVertexArray_destroy(ui->plane_vts);
+    if (ui->hitbox_vts)
+        sfVertexArray_destroy(ui->hitbox_vts);
     memset(ui, 0, sizeof(ui_t));
 }
