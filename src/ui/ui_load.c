@@ -16,7 +16,7 @@ static int create_window(ui_t *ui)
         print_error("UI", "Failed to create window");
         return (84);
     }
-    sfRenderWindow_setFramerateLimit(ui->window, 60);
+    sfRenderWindow_setFramerateLimit(ui->window, 240);
     return (0);
 }
 
