@@ -33,15 +33,13 @@ static void render_hitboxes(controller_t *ctl)
 {
     sfVertex *v = NULL;
     plane_t *p = NULL;
-    vec2_t corners[4] = {vec2_create(10, 10), vec2_create(-10, 10),
-        vec2_create(-10, -10), vec2_create(10, -10)};
     int order[8] = {0, 1, 1, 2, 2, 3, 3, 0};
 
     for (size_t i = 0; i < ctl->ecs->plane_count; i++) {
         p = &(ctl->ecs->planes[(int)i]);
         for (int k = 0; k < 8; k++) {
             v = sfVertexArray_getVertex(ctl->ui.hitbox_vts, i * 8 + (size_t)k);
-            v->position = vec2_to_vector2f(vec2_add(corners[order[k]], p->pos));
+            v->position = vec2_to_vector2f(vec2_add(p->corners[order[k]], p->pos));
             v->color = sfColor_fromRGB(0, 255, 255);
         }
     }
@@ -51,8 +49,6 @@ static void render_hitboxes(controller_t *ctl)
 static void render_planes(controller_t *ctl)
 {
     sfRenderStates states = sfRenderStates_default;
-    vec2_t corners[4] = {vec2_create(10, 10), vec2_create(-10, 10),
-        vec2_create(-10, -10), vec2_create(10, -10)};
     vec2_t texcoords[4] = {vec2_create(0, 0), vec2_create(20, 0),
         vec2_create(20, 20), vec2_create(0, 20)};
     int order[6] = {0, 1, 2, 0, 2, 3};
@@ -64,7 +60,7 @@ static void render_planes(controller_t *ctl)
         p = &(ctl->ecs->planes[(int)i]);
         for (int k = 0; k < 6; k++) {
             v = sfVertexArray_getVertex(ctl->ui.plane_vts, i * 6 + (size_t)k);
-            v->position = vec2_to_vector2f(vec2_add(corners[order[k]], p->pos));
+            v->position = vec2_to_vector2f(vec2_add(p->corners[order[k]], p->pos));
             v->texCoords = vec2_to_vector2f(texcoords[order[k]]);
             v->color = sfColor_fromRGB(255, 255, 255);
         }

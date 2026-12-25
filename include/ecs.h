@@ -1,4 +1,3 @@
-
 /*
 ** EPITECH PROJECT, 2025
 ** my_radar
@@ -29,6 +28,7 @@ typedef struct plane_s {
     vec2_t end;
     float speed;
     float delay;
+    vec2_t corners[4];
     plane_state_t state;
 } plane_t;
 

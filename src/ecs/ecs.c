@@ -20,13 +20,23 @@ static int load_towers(ecs_t *ecs, const script_t *script)
 
 static int load_planes(ecs_t *ecs, const script_t *script)
 {
+    plane_t *p = NULL;
+    vec2_t dir = VEC2_NULL;
+    vec2_t base_corners[4] = {vec2_create(10, 10), vec2_create(-10, 10),
+        vec2_create(-10, -10), vec2_create(10, -10)};
+
     my_putstr("Loading planes...\n", 1);
     for (size_t i = 0; i < script->aircraft_count; i++) {
-        ecs->planes[i].pos = script->aircrafts[i].start;
-        ecs->planes[i].end = script->aircrafts[i].end;
-        ecs->planes[i].speed = script->aircrafts[i].speed;
-        ecs->planes[i].delay = script->aircrafts[i].delay;
-        ecs->planes[i].state = WAITING;
+        p = &(ecs->planes[i]);
+        p->pos = script->aircrafts[i].start;
+        p->end = script->aircrafts[i].end;
+        p->speed = script->aircrafts[i].speed;
+        p->delay = script->aircrafts[i].delay;
+        p->state = WAITING;
+        dir = vec2_normalize(vec2_sub(p->end, p->pos));
+        dir = vec2_rotate(dir, vec2_create(0, -1), VEC2_NULL);
+        for (int k = 0; k < 4; k++)
+            p->corners[k] = vec2_rotate(base_corners[k], dir, VEC2_NULL);
     }
     ecs->plane_count = script->aircraft_count;
     return 0;
