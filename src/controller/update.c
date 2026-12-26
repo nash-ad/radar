@@ -52,6 +52,7 @@ void controller_purge_planes(controller_t *ctl)
         ctl->ecs->planes[(int)i] =
             ctl->ecs->planes[(int)ctl->ecs->plane_count - 1];
         ctl->ecs->plane_count -= 1;
+        i--;
     }
     sfVertexArray_resize(ctl->ui.plane_vts, ctl->ecs->plane_count * 6);
     sfVertexArray_resize(ctl->ui.hitbox_vts, ctl->ecs->plane_count * 8);
@@ -76,6 +77,8 @@ int controller_update(controller_t *ctl)
     ctl->delta_time = sfTime_asSeconds(sfClock_restart(ctl->updates_clock));
     update_plane_states(ctl);
     move_planes(ctl->ecs, ctl->delta_time);
+    if (controller_check_collisions(ctl))
+        return 84;
     update_fps(ctl);
     printf("\n---- Metrics ----\n");
     printf("FPS: %d\n", ctl->metrics.fps);

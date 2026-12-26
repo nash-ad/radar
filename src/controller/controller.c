@@ -14,6 +14,7 @@ static int allocate_memory(controller_t **ctl)
         print_error("Controller", "Failed to allocate memory for controller");
         return (84);
     }
+    memset(*ctl, 0, sizeof(controller_t));
     (*ctl)->fps_clock = sfClock_create();
     (*ctl)->interface_clock = sfClock_create();
     (*ctl)->updates_clock = sfClock_create();
@@ -54,6 +55,7 @@ int controller_init(controller_t **ctl, const char *script_path)
     sfVertexArray_resize((*ctl)->ui.plane_vts, (*ctl)->ecs->plane_count * 6);
     sfVertexArray_resize((*ctl)->ui.hitbox_vts, (*ctl)->ecs->plane_count * 8);
     init_metrics(*ctl, (*ctl)->ecs);
+    status |= controller_init_collisions(*ctl);
     if (status)
         return 84;
     return 0;
@@ -63,6 +65,7 @@ void controller_free(controller_t *ctl)
 {
     if (!ctl)
         return;
+    controller_free_collisions(ctl);
     ui_free(&(ctl->ui));
     ecs_free(ctl->ecs);
     if (ctl->ecs)

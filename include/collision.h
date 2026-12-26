@@ -20,6 +20,13 @@
 
 #define MAX_QUERY_RETURN 12
 
+#define WORLD_WIDTH 1920
+#define WORLD_HEIGHT 1080
+
+#define PLANE_RADIUS 10.0f
+/* Largest distance between two overlapping rotated 20x20 boxes, rounded up */
+#define QUERY_MARGIN 29
+
 typedef struct qt_node_s {
     rect_t area;
     int first_plane;

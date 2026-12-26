@@ -33,6 +33,10 @@ SRC	=	src/main.c					\
 		src/collision/quadtree_handling.c \
 		src/collision/quadtree_insert.c \
 		src/collision/quadtree_query.c \
+		src/collision/control_area.c \
+		src/collision/overlap.c \
+		src/controller/collision_setup.c \
+		src/controller/collisions.c \
 
 OBJ	=	$(SRC:.c=.o)
 

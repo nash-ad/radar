@@ -11,12 +11,10 @@ void check_one_plane(plane_t *p, ecs_t *ecs)
 {
     float dist = 0;
 
-    for (size_t j = 0; j < ecs->tower_count; j++) {
+    p->in_safe_zone = false;
+    for (size_t j = 0; j < ecs->tower_count && !p->in_safe_zone; j++) {
         dist = vec2_len(vec2_sub(p->pos, ecs->towers[(int)j].pos));
-        if (dist <= ecs->towers[(int)j].radius)
-            p->in_safe_zone = true;
-        else
-            p->in_safe_zone = false;
+        p->in_safe_zone = dist <= ecs->towers[(int)j].radius;
     }
 }
 

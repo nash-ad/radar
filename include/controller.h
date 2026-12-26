@@ -13,6 +13,7 @@
 #include "ui.h"
 #include "utils.h"
 #include "parser.h"
+#include "collision.h"
 
 typedef struct metrics_s {
     uint32_t fps;
@@ -32,6 +33,8 @@ typedef struct controller_s {
     metrics_t metrics;
     ecs_t *ecs;
     ui_t ui;
+    quadtree_t *qt;
+    int *neighbours;
     sfEvent evt;
 } controller_t;
 
@@ -41,6 +44,10 @@ void controller_free(controller_t *ctl);
 int controller_run_simulation(controller_t *ctl);
 int controller_update(controller_t *ctl);
 void controller_purge_planes(controller_t *ctl);
+
+int controller_init_collisions(controller_t *ctl);
+void controller_free_collisions(controller_t *ctl);
+int controller_check_collisions(controller_t *ctl);
 
 void controller_render(controller_t *ctl);
 void controller_handle_input_event(controller_t *ctl);
