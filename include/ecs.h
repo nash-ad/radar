@@ -10,6 +10,7 @@
 
     #include "vec2.h"
     #include "parser.h"
+    #include <stdbool.h>
 
 typedef enum plane_state_e {
     WAITING,
@@ -30,6 +31,7 @@ typedef struct plane_s {
     float delay;
     vec2_t corners[4];
     plane_state_t state;
+    bool in_safe_zone;
 } plane_t;
 
 typedef struct ecs_s {

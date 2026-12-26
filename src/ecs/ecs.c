@@ -33,6 +33,7 @@ static int load_planes(ecs_t *ecs, const script_t *script)
         p->speed = script->aircrafts[i].speed;
         p->delay = script->aircrafts[i].delay;
         p->state = WAITING;
+        p->in_safe_zone = true;
         dir = vec2_normalize(vec2_sub(p->end, p->pos));
         dir = vec2_rotate(dir, vec2_create(0, -1), VEC2_NULL);
         for (int k = 0; k < 4; k++)

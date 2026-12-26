@@ -28,6 +28,10 @@ SRC	=	src/main.c					\
 		src/controller/rendering.c \
 		src/controller/input.c \
 		src/controller/update.c \
+		src/collision/rect.c \
+		src/collision/quadtree_mem_handling.c \
+		src/collision/quadtree_handling.c \
+		src/collision/quadtree_query.c \
 
 OBJ	=	$(SRC:.c=.o)
 
