@@ -54,8 +54,6 @@ void controller_purge_planes(controller_t *ctl)
         ctl->ecs->plane_count -= 1;
         i--;
     }
-    sfVertexArray_resize(ctl->ui.plane_vts, ctl->ecs->plane_count * 6);
-    sfVertexArray_resize(ctl->ui.hitbox_vts, ctl->ecs->plane_count * 8);
 }
 
 void move_planes(ecs_t *ecs, float delta_time)

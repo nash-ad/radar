@@ -36,19 +36,35 @@ static void render_towers(controller_t *ctl)
     }
 }
 
+static size_t count_flying(const ecs_t *ecs)
+{
+    size_t count = 0;
+
+    for (size_t i = 0; i < ecs->plane_count; i++) {
+        if (ecs->planes[i].state == FLYING)
+            count++;
+    }
+    return count;
+}
+
 static void render_hitboxes(controller_t *ctl)
 {
     sfVertex *v = NULL;
     plane_t *p = NULL;
     int order[8] = {0, 1, 1, 2, 2, 3, 3, 0};
+    size_t slot = 0;
 
+    sfVertexArray_resize(ctl->ui.hitbox_vts, count_flying(ctl->ecs) * 8);
     for (size_t i = 0; i < ctl->ecs->plane_count; i++) {
         p = &(ctl->ecs->planes[(int)i]);
+        if (p->state != FLYING)
+            continue;
         for (int k = 0; k < 8; k++) {
-            v = sfVertexArray_getVertex(ctl->ui.hitbox_vts, i * 8 + (size_t)k);
+            v = sfVertexArray_getVertex(ctl->ui.hitbox_vts, slot * 8 + (size_t)k);
             v->position = vec2_to_vector2f(vec2_add(p->corners[order[k]], p->pos));
             v->color = sfColor_fromRGB(0, 255, 255);
         }
+        slot++;
     }
     sfRenderWindow_drawVertexArray(ctl->ui.window, ctl->ui.hitbox_vts, NULL);
 }
@@ -61,16 +77,21 @@ static void render_planes(controller_t *ctl)
     int order[6] = {0, 1, 2, 0, 2, 3};
     plane_t *p = NULL;
     sfVertex *v = NULL;
+    size_t slot = 0;
 
     states.texture = ctl->ui.plane_tex;
+    sfVertexArray_resize(ctl->ui.plane_vts, count_flying(ctl->ecs) * 6);
     for (size_t i = 0; i < ctl->ecs->plane_count; i++) {
         p = &(ctl->ecs->planes[(int)i]);
+        if (p->state != FLYING)
+            continue;
         for (int k = 0; k < 6; k++) {
-            v = sfVertexArray_getVertex(ctl->ui.plane_vts, i * 6 + (size_t)k);
+            v = sfVertexArray_getVertex(ctl->ui.plane_vts, slot * 6 + (size_t)k);
             v->position = vec2_to_vector2f(vec2_add(p->corners[order[k]], p->pos));
             v->texCoords = vec2_to_vector2f(texcoords[order[k]]);
             v->color = sfColor_fromRGB(255, 255, 255);
         }
+        slot++;
     }
     sfRenderWindow_drawVertexArray(ctl->ui.window, ctl->ui.plane_vts, &states);
 }

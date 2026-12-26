@@ -14,8 +14,10 @@ static void collect_leaf(const quadtree_t *qt, const qt_node_t *node,
         id = qt->next_plane[id]) {
         if (res->count >= res->capacity)
             return;
-        if (rect_contains(res->area, &(res->planes[id].pos)))
-            res->p_ids[res->count++] = id;
+        if (rect_contains(res->area, &(res->planes[id].pos))) {
+            res->p_ids[res->count] = id;
+            res->count++;
+        }
     }
 }
 

@@ -52,8 +52,6 @@ int controller_init(controller_t **ctl, const char *script_path)
     status |= ecs_load((*ctl)->ecs, &script);
     script_free(&script);
     status |= ui_load(&((*ctl)->ui));
-    sfVertexArray_resize((*ctl)->ui.plane_vts, (*ctl)->ecs->plane_count * 6);
-    sfVertexArray_resize((*ctl)->ui.hitbox_vts, (*ctl)->ecs->plane_count * 8);
     init_metrics(*ctl, (*ctl)->ecs);
     status |= controller_init_collisions(*ctl);
     if (status)

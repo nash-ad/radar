@@ -19,6 +19,7 @@ SRC	=	src/main.c					\
 		src/utils/my_strcmp.c		\
 		src/utils/my_putstr.c		\
 		src/utils/print_error.c		\
+		src/utils/metrics_to_str.c	\
 		src/parser/parse_number.c	\
 		src/parser/parse_line.c		\
 		src/parser/script.c			\
