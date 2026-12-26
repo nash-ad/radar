@@ -31,6 +31,7 @@ SRC	=	src/main.c					\
 		src/collision/rect.c \
 		src/collision/quadtree_mem_handling.c \
 		src/collision/quadtree_handling.c \
+		src/collision/quadtree_insert.c \
 		src/collision/quadtree_query.c \
 
 OBJ	=	$(SRC:.c=.o)

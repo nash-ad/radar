@@ -7,12 +7,11 @@
 
 #include "collision.h"
 
-static void collect_leaf(const qt_node_t *node, qt_query_t *res)
+static void collect_leaf(const quadtree_t *qt, const qt_node_t *node,
+    qt_query_t *res)
 {
-    int id;
-
-    for (int i = 0; i < node->plane_count; i++) {
-        id = node->planes[i];
+    for (int id = node->first_plane; id != QT_NO_PLANE;
+        id = qt->next_plane[id]) {
         if (res->count >= res->capacity)
             return;
         if (rect_contains(res->area, &(res->planes[id].pos)))
@@ -29,7 +28,7 @@ static void query_node(const quadtree_t *qt, int nidx, qt_query_t *res)
     if (!rect_intersects(&(node->area), res->area))
         return;
     if (!node->first_child) {
-        collect_leaf(node, res);
+        collect_leaf(qt, node, res);
         return;
     }
     for (int i = 0; i < 4; i++)

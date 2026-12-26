@@ -16,13 +16,16 @@
 
 #define NODE_CAPACITY 8
 
+#define QT_NO_PLANE (-1)
+
 #define MAX_QUERY_RETURN 12
 
 typedef struct qt_node_s {
     rect_t area;
-    int planes[NODE_CAPACITY];
+    int first_plane;
     int plane_count;
     int first_child;
+    int depth;
 } qt_node_t;
 
 typedef struct qt_query_s {
@@ -37,11 +40,14 @@ typedef struct quadtree_s {
     qt_node_t *nodes;
     int nodes_used;
     int capacity;
+    int *next_plane;
+    int max_planes;
 } quadtree_t;
 
 void check_control_areas(ecs_t *ecs);
 
-int qt_create(quadtree_t **qt, size_t max_nodes, rect_t *world);
+int qt_create(quadtree_t **qt, size_t max_nodes, size_t max_planes,
+    rect_t *world);
 void qt_free(quadtree_t **qt);
 void qt_clear(quadtree_t *qt, rect_t *world);
 int qt_divide(quadtree_t *qt, int node);
