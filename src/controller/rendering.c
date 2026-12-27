@@ -96,15 +96,35 @@ static void render_planes(controller_t *ctl)
     sfRenderWindow_drawVertexArray(ctl->ui.window, ctl->ui.plane_vts, &states);
 }
 
+void render_texts(controller_t *ctl)
+{
+    sfVector2f metrics_p = {10, 10};
+    sfVector2f time_p = {1800, 10};
+    char metrics[METRICS_STR_SIZE] = {0};
+    char time[TIME_STR_SIZE] = {0};
+
+    sfText_setPosition(ctl->ui.text, metrics_p);
+    metrics_to_str(&(ctl->metrics), metrics);
+    sfText_setString(ctl->ui.text, metrics);
+    sfRenderWindow_drawText(ctl->ui.window, ctl->ui.text, NULL);
+    sfText_setPosition(ctl->ui.text, time_p);
+    time_to_str(sfTime_asSeconds(sfClock_getElapsedTime(ctl->interface_clock)),
+        time);
+    sfText_setString(ctl->ui.text, time);
+    sfRenderWindow_drawText(ctl->ui.window, ctl->ui.text, NULL);
+}
+
 void controller_render(controller_t *ctl)
 {
     sfColor clear_color = sfColor_fromRGB(0, 0, 0);
 
     sfRenderWindow_clear(ctl->ui.window, clear_color);
+    sfRenderWindow_drawSprite(ctl->ui.window, ctl->ui.bg, NULL);
     render_towers(ctl);
     if (ctl->ui.display_sprites)
         render_planes(ctl);
     if (ctl->ui.display_hitboxes)
         render_hitboxes(ctl);
+    render_texts(ctl);
     sfRenderWindow_display(ctl->ui.window);
 }

@@ -15,8 +15,9 @@
 #include "parser.h"
 #include "collision.h"
 
-/* Enough for 6 lines of a label and a 32-bit value. */
 #define METRICS_STR_SIZE 128
+#define TIME_STR_SIZE 16
+#define TIME_MAX_SECONDS 99999999.0f
 
 typedef struct metrics_s {
     uint32_t fps;
@@ -52,9 +53,10 @@ int controller_init_collisions(controller_t *ctl);
 void controller_free_collisions(controller_t *ctl);
 int controller_check_collisions(controller_t *ctl);
 
-void metrics_to_str(const metrics_t *metrics, char *str);
-
 void controller_render(controller_t *ctl);
 void controller_handle_input_event(controller_t *ctl);
 
-#endif // CONTROLLER_H
+void metrics_to_str(const metrics_t *metrics, char *str);
+void time_to_str(float seconds, char *str);
+
+#endif

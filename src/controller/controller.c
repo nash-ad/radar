@@ -61,6 +61,7 @@ int controller_init(controller_t **ctl, const char *script_path)
 
 void controller_free(controller_t *ctl)
 {
+    my_putstr("Freeing controller ressources...\n", 1);
     if (!ctl)
         return;
     controller_free_collisions(ctl);

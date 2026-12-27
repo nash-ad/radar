@@ -15,6 +15,7 @@ SRC	=	src/main.c					\
 		src/ecs/vec2.c 				\
 		src/ecs/ecs.c				\
 		src/ui/ui_load.c			\
+		src/ui/ui_load_textures.c   \
 		src/utils/my_strlen.c		\
 		src/utils/my_strcmp.c		\
 		src/utils/my_putstr.c		\

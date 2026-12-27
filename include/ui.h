@@ -23,9 +23,14 @@ typedef struct ui_s {
     sfVertexArray *hitbox_vts;
     bool display_sprites;
     bool display_hitboxes;
+    sfTexture *bg_tex;
+    sfSprite *bg;
+    sfFont *font;
+    sfText *text;
 } ui_t;
 
 int ui_load(ui_t *ui);
+int ui_load_textures(ui_t *ui);
 void ui_free(ui_t *ui);
 
 #endif // UI_H

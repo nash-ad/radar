@@ -78,13 +78,6 @@ int controller_update(controller_t *ctl)
     if (controller_check_collisions(ctl))
         return 84;
     update_fps(ctl);
-    printf("\n---- Metrics ----\n");
-    printf("FPS: %d\n", ctl->metrics.fps);
-    printf("WAITING: %d\n", ctl->metrics.planes_waiting);
-    printf("FLYING: %d\n", ctl->metrics.planes_flying);
-    printf("LANDED: %d\n", ctl->metrics.planes_landed);
-    printf("CRASHED: %d\n", ctl->metrics.planes_crashed);
-    printf("TOTAL: %d\n", ctl->metrics.total_planes);
     controller_purge_planes(ctl);
     return 0;
 }

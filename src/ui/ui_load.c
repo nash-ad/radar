@@ -20,30 +20,6 @@ static int create_window(ui_t *ui)
     return (0);
 }
 
-static int create_textures(ui_t *ui)
-{   
-    ui->tower_tex = sfTexture_createFromFile(
-        "assets/textures/control_tower_500x500.png", NULL);
-    if (!ui->tower_tex) {
-        print_error("UI", "Failed to create tower texture");
-        return 84;
-    }
-    ui->plane_tex = sfTexture_createFromFile(
-        "assets/textures/airplane_20x20.png", NULL);
-    if (!ui->plane_tex) {
-        print_error("UI", "Failed to create plane texture");
-        return 84;
-    }
-    ui->tower_sprite = sfSprite_create(ui->tower_tex);
-    if (!ui->tower_sprite) {
-        print_error("UI", "Failed  to create tower sprite");
-        return 84;
-    }
-    sfSprite_setOrigin(ui->tower_sprite, (sfVector2f){250, 490});
-    sfSprite_setScale(ui->tower_sprite, (sfVector2f){0.25, 0.25});
-    return 0;
-}
-
 static int create_plane_shape(ui_t *ui)
 {
     ui->plane_shape = sfRectangleShape_create();
@@ -75,7 +51,7 @@ static int create_control_area_shape(ui_t *ui)
     return 0;
 }
 
-int create_vertexarrays(ui_t *ui)
+static int create_vertexarrays(ui_t *ui)
 {
     ui->plane_vts = sfVertexArray_create();
     if (!ui->plane_vts)
@@ -88,30 +64,61 @@ int create_vertexarrays(ui_t *ui)
     return 0;
 }
 
+int load_fonts_texts(ui_t *ui)
+{
+    ui->font = sfFont_createFromFile(
+        "assets/fonts/JetBrainsMono-VariableFont_wght.ttf");
+    if (!ui->font) {
+        print_error("UI", "Failed to load font");
+        return 84;
+    }
+    ui->text = sfText_create(ui->font);
+    if (!ui->text) {
+        print_error("UI", "Failed to create text");
+        return 84;
+    }
+    sfText_setCharacterSize(ui->text, 14);
+    return 0;
+}
+
 int ui_load(ui_t *ui)
 {
     int err = 0;
 
     err = create_window(ui);
-    err |= create_textures(ui);
     err |= create_plane_shape(ui);
     err |= create_control_area_shape(ui);
     err |= create_vertexarrays(ui);
+    err |= ui_load_textures(ui);
+    err |= load_fonts_texts(ui);
     ui->display_hitboxes = true;
     ui->display_sprites = true;
     return err;
 }
 
-void ui_free(ui_t *ui)
+void ui_subfree(ui_t *ui)
 {
-    if (ui->window)
-        sfRenderWindow_destroy(ui->window);
     if (ui->tower_tex)
         sfTexture_destroy(ui->tower_tex);
     if (ui->plane_tex)
         sfTexture_destroy(ui->plane_tex);
     if (ui->tower_sprite)
         sfSprite_destroy(ui->tower_sprite);
+    if (ui->bg)
+        sfSprite_destroy(ui->bg);
+    if (ui->bg_tex)
+        sfTexture_destroy(ui->bg_tex);
+    if (ui->font)
+        sfFont_destroy(ui->font);
+    if (ui->text)
+        sfText_destroy(ui->text); 
+}
+
+void ui_free(ui_t *ui)
+{
+    my_putstr("Freeing ui ressources...\n", 1);
+    if (ui->window)
+        sfRenderWindow_destroy(ui->window);
     if (ui->plane_shape)
         sfRectangleShape_destroy(ui->plane_shape);
     if (ui->control_area)
@@ -120,5 +127,6 @@ void ui_free(ui_t *ui)
         sfVertexArray_destroy(ui->plane_vts);
     if (ui->hitbox_vts)
         sfVertexArray_destroy(ui->hitbox_vts);
+    ui_subfree(ui);
     memset(ui, 0, sizeof(ui_t));
 }
