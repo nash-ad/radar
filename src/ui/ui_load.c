@@ -7,7 +7,7 @@
 
 #include "ui.h"
 
-static int create_window(ui_t *ui)
+static int create_window_music(ui_t *ui)
 {
     sfVideoMode mode = {(sfVector2u){1920, 1080}, 32};
 
@@ -17,6 +17,13 @@ static int create_window(ui_t *ui)
         return (84);
     }
     sfRenderWindow_setFramerateLimit(ui->window, 240);
+    ui->music = sfMusic_createFromFile("assets/audio/lofi_radar.ogg");
+    if (!ui->music) {
+        print_error("UI", "Failed to load music");
+        return 84;
+    }
+    sfMusic_setLooping(ui->music, true);
+    sfMusic_setVolume(ui->music, 40.f);
     return (0);
 }
 
@@ -61,6 +68,10 @@ static int create_vertexarrays(ui_t *ui)
     if (!ui->hitbox_vts)
         return 1;
     sfVertexArray_setPrimitiveType(ui->hitbox_vts, sfLines);
+    ui->qt_vts = sfVertexArray_create();
+    if (!ui->qt_vts)
+        return 1;
+    sfVertexArray_setPrimitiveType(ui->qt_vts, sfLines);
     return 0;
 }
 
@@ -85,7 +96,7 @@ int ui_load(ui_t *ui)
 {
     int err = 0;
 
-    err = create_window(ui);
+    err |= create_window_music(ui);
     err |= create_plane_shape(ui);
     err |= create_control_area_shape(ui);
     err |= create_vertexarrays(ui);
@@ -111,7 +122,9 @@ void ui_subfree(ui_t *ui)
     if (ui->font)
         sfFont_destroy(ui->font);
     if (ui->text)
-        sfText_destroy(ui->text); 
+        sfText_destroy(ui->text);
+    if (ui->music)
+        sfMusic_destroy(ui->music);
 }
 
 void ui_free(ui_t *ui)
@@ -127,6 +140,8 @@ void ui_free(ui_t *ui)
         sfVertexArray_destroy(ui->plane_vts);
     if (ui->hitbox_vts)
         sfVertexArray_destroy(ui->hitbox_vts);
+    if (ui->qt_vts)
+        sfVertexArray_destroy(ui->qt_vts);
     ui_subfree(ui);
     memset(ui, 0, sizeof(ui_t));
 }

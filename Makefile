@@ -4,7 +4,7 @@ CC	=	clang
 
 CFLAGS	=	-I./include -Wall -Wextra -Werror
 
-LIBS	=	-lm -lcsfml-graphics -lcsfml-system -lcsfml-window
+LIBS	=	-lm -lcsfml-graphics -lcsfml-system -lcsfml-window -lcsfml-audio
 
 ifdef DEBUG
 CFLAGS += -g3
@@ -28,6 +28,7 @@ SRC	=	src/main.c					\
 		src/parser/parser_error.c	\
 		src/controller/controller.c \
 		src/controller/rendering.c \
+		src/controller/rendering_qt.c \
 		src/controller/input.c \
 		src/controller/update.c \
 		src/collision/rect.c \

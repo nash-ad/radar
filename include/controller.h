@@ -54,6 +54,7 @@ void controller_free_collisions(controller_t *ctl);
 int controller_check_collisions(controller_t *ctl);
 
 void controller_render(controller_t *ctl);
+void controller_render_qt(controller_t *ctl);
 void controller_handle_input_event(controller_t *ctl);
 
 void metrics_to_str(const metrics_t *metrics, char *str);

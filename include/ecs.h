@@ -22,6 +22,7 @@ typedef enum plane_state_e {
 typedef struct tower_s {
     vec2_t pos;
     float radius;
+    float scale;
 } tower_t;
 
 typedef struct plane_s {

@@ -83,6 +83,7 @@ int controller_run_simulation(controller_t *ctl)
     sfClock_restart(ctl->fps_clock);
     sfClock_restart(ctl->interface_clock);
     sfClock_restart(ctl->updates_clock);
+    sfMusic_play(ctl->ui.music);
     while (sfRenderWindow_isOpen(ctl->ui.window)) {
         controller_handle_input_event(ctl);
         controller_update(ctl);

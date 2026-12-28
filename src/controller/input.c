@@ -9,15 +9,15 @@
 
 static void handle_key(controller_t *ctl)
 {
-    switch (ctl->evt.key.code) {
-        case sfKeyL:
-            ctl->ui.display_hitboxes = !(ctl->ui.display_hitboxes);
-            break;
-        case sfKeyS:
-            ctl->ui.display_sprites = !(ctl->ui.display_sprites);
-            break;
-        default:
-            break;
+    if (ctl->evt.key.code == sfKeyL)
+        ctl->ui.display_hitboxes = !(ctl->ui.display_hitboxes);
+    if (ctl->evt.key.code == sfKeyS)
+        ctl->ui.display_sprites = !(ctl->ui.display_sprites);
+    if (ctl->evt.key.code == sfKeyM) {
+        if (sfMusic_getStatus(ctl->ui.music) == sfPlaying)
+            sfMusic_pause(ctl->ui.music);
+        else
+            sfMusic_play(ctl->ui.music);
     }
 }
 

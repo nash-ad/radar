@@ -12,7 +12,8 @@ static int load_towers(ecs_t *ecs, const script_t *script)
     my_putstr("Loading towers...\n", 1);
     for (size_t i = 0; i < script->tower_count; i++) {
         ecs->towers[i].pos = script->towers[i].pos;
-        ecs->towers[i].radius = script->towers[i].radius;
+        ecs->towers[i].scale = script->towers[i].radius;
+        ecs->towers[i].radius = script->towers[i].radius * 10.80;
     }
     ecs->tower_count = script->tower_count;
     return 0;
