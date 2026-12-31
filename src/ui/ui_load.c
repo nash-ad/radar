@@ -72,6 +72,11 @@ static int create_vertexarrays(ui_t *ui)
     if (!ui->qt_vts)
         return 1;
     sfVertexArray_setPrimitiveType(ui->qt_vts, sfLines);
+    ui->scanner = sfVertexArray_create();
+    if (!ui->scanner)
+        return 1;
+    sfVertexArray_setPrimitiveType(ui->scanner, sfTriangleFan);
+    sfVertexArray_resize(ui->scanner, SEGMENTS + 2);
     return 0;
 }
 
@@ -104,6 +109,7 @@ int ui_load(ui_t *ui)
     err |= load_fonts_texts(ui);
     ui->display_hitboxes = true;
     ui->display_sprites = true;
+    ui->scan_angle = 0;
     return err;
 }
 
@@ -125,6 +131,8 @@ void ui_subfree(ui_t *ui)
         sfText_destroy(ui->text);
     if (ui->music)
         sfMusic_destroy(ui->music);
+    if (ui->scanner)
+        sfVertexArray_destroy(ui->scanner);
 }
 
 void ui_free(ui_t *ui)

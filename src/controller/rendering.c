@@ -117,6 +117,29 @@ void render_texts(controller_t *ctl)
     sfRenderWindow_drawText(ctl->ui.window, ctl->ui.text, NULL);
 }
 
+void render_scanner(ui_t *ui)
+{
+    sfVertex *v = sfVertexArray_getVertex(ui->scanner, 0);
+    sfVector2f center = {WIN_W / 2.f, WIN_H / 2.f};
+    sfRenderStates states = sfRenderStates_default;
+    float vertex_position = 0;
+    float vertex_angle = 0;
+
+    states.blendMode = sfBlendAdd;
+    v->position = center;
+    v->color = sfColor_fromRGBA(0, 255, 90, 60);
+    for (int i = 0; i <= SEGMENTS; i++) {
+        vertex_position = (float)i / SEGMENTS;
+        vertex_angle = ui->scan_angle - vertex_position * TRAIL;
+        v = sfVertexArray_getVertex(ui->scanner, i + 1);
+        v->position.x = center.x + cosf(vertex_angle) * SCAN_RADIUS;
+        v->position.y = center.y + sinf(vertex_angle) * SCAN_RADIUS;
+        v->color = sfColor_fromRGBA(0, 255, 90,
+            (uint8_t)(230 * (1.f - vertex_position)));
+    }
+    sfRenderWindow_drawVertexArray(ui->window, ui->scanner, &states);
+}
+
 void controller_render(controller_t *ctl)
 {
     sfColor clear_color = sfColor_fromRGB(0, 0, 0);
@@ -130,6 +153,7 @@ void controller_render(controller_t *ctl)
         render_planes(ctl);
     if (ctl->ui.display_hitboxes)
         render_hitboxes(ctl);
+    render_scanner(&(ctl->ui));
     render_texts(ctl);
     sfRenderWindow_display(ctl->ui.window);
 }

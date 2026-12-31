@@ -11,6 +11,7 @@
     #include "vec2.h"
     #include "parser.h"
     #include <stdbool.h>
+    #define MAX_PLANES 10000
 
 typedef enum plane_state_e {
     WAITING,

@@ -44,13 +44,8 @@ static int load_planes(ecs_t *ecs, const script_t *script)
     return 0;
 }
 
-int ecs_load(ecs_t *ecs, const script_t *script)
+static int alloc_memory(ecs_t *ecs, const script_t *script)
 {
-    my_putstr("Loading ECS data...\n", 1);
-    if (!ecs || !script) {
-        print_error("ECS", "Invalid input for data loading");
-        return -1;
-    }
     ecs->planes = malloc(sizeof(plane_t) * script->aircraft_count);
     if (!ecs->planes) {
         print_error("ECS", "Memory allocation failed for planes");
@@ -61,6 +56,22 @@ int ecs_load(ecs_t *ecs, const script_t *script)
         print_error("ECS", "Memory allocation failed for towers");
         return -1;
     }
+    return 0;
+}
+
+int ecs_load(ecs_t *ecs, const script_t *script)
+{
+    if (!ecs || !script) {
+        print_error("ECS", "Invalid input for data loading");
+        return -1;
+    }
+    if (script->aircraft_count > MAX_PLANES) {
+        print_error("ECS", "Config file contains too many planes");
+        return -1;
+    }
+    my_putstr("Loading ECS data...\n", 1);
+    if (alloc_memory(ecs, script))
+        return -1;
     load_planes(ecs, script);
     load_towers(ecs, script);
     return 0;

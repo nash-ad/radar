@@ -73,6 +73,7 @@ void move_planes(ecs_t *ecs, float delta_time)
 int controller_update(controller_t *ctl)
 {
     ctl->delta_time = sfTime_asSeconds(sfClock_restart(ctl->updates_clock));
+    ctl->ui.scan_angle += SCAN_SPEED * ctl->delta_time;
     update_plane_states(ctl);
     move_planes(ctl->ecs, ctl->delta_time);
     if (controller_check_collisions(ctl))
